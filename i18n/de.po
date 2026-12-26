@@ -1,0 +1,273 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* account_customer_self_billing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261215\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-26 21:32+0000\n"
+"PO-Revision-Date: 2026-12-26 21:32+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: account_customer_self_billing
+#: model:ir.module.module,description:base.module_account_customer_self_billing
+msgid ""
+"# Customers Who Settle by Self-Billing (account_customer_self_billing)\n"
+"\n"
+"Odoo 20. Some customers issue the invoice for what they buy themselves: after delivery they send the supplier a self-billing\n"
+"invoice (in Germany \"Gutschrift\" in the \"Gutschriftsverfahren\") and ask not to be sent an invoice. Their document is the invoice\n"
+"for VAT purposes. What they still need from the supplier is a numbered document of what was delivered, to book their goods\n"
+"receipt against.\n"
+"\n"
+"With this module such a customer is marked on its contact (\"Settles by Self-Billing\" on the Invoicing tab of the company). An\n"
+"order of that customer is then settled with a statement of services instead of an invoice:\n"
+"\n"
+"- \"Create Invoice\" on the order creates the statement in a journal of its own, with its own number range.\n"
+"- The statement has no invoice file (Factur-X/ZUGFeRD) in its PDF, and it is sent with a mail text of its own.\n"
+"- The amounts are booked as for an invoice, VAT included, because the customer pays the gross amount of its own document.\n"
+"- The PDF of a posted statement carries a Peppol Despatch Advice (UBL, `<number>_ubl_despatch_advice.xml`): what was delivered,\n"
+"  in which quantities and for which purchase order of the customer, without prices and without VAT. It is left out when the\n"
+"  company or the customer has no electronic address (for example a VAT number) on its contact.\n"
+"- When the customer's self-billing invoice arrives, its number and date are entered on the statement. The filter\n"
+"  \"Self-Billing Document Missing\" and the menu Invoicing > Customers > Statements of Services list the statements that are\n"
+"  still waiting for one.\n"
+"\n"
+"The module does not change how the statement is printed. Odoo's invoice layout prints it like an invoice, with VAT. A layout\n"
+"that should print it without VAT and without a payment request can test the journal of the document\n"
+"(`journal_id.customer_self_billing`).\n"
+"\n"
+"Setup: installing the module creates the journal \"Statements of Services\" (code SOS) for every company that has a sales\n"
+"journal. Name, code and number format of the journal can be changed like those of any journal.\n"
+"\n"
+"Tests: `odoo-bin -d <test database> -i account_customer_self_billing --test-tags /account_customer_self_billing --stop-after-init`\n"
+"\n"
+"Licence: LGPL-3, see `LICENSE`.\n"
+msgstr ""
+
+#. module: account_customer_self_billing
+#: model:mail.template,body_html:account_customer_self_billing.email_template_statement
+msgid ""
+"<div style=\"margin: 0px; padding: 0px;\">\n"
+"    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n"
+"        Dear Sir or Madam,\n"
+"        <br><br>\n"
+"        please find attached our statement of services <span style=\"font-weight:bold;\" t-out=\"object.name or ''\">SOS/2027/00001</span><t t-if=\"object.invoice_date\"> dated <t t-out=\"format_date(object.invoice_date)\">01/02/2027</t></t>.\n"
+"        This statement is not an invoice; the services are settled by your self-billing invoice.\n"
+"        <t t-if=\"not is_html_empty(object.invoice_user_id.signature)\">\n"
+"            <br><br>\n"
+"            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"><t t-out=\"object.invoice_user_id.signature or ''\">Mitchell Admin</t></div>\n"
+"        </t>\n"
+"    </p>\n"
+"</div>\n"
+"            "
+msgstr "<div style=\"margin: 0px; padding: 0px;\">\n    <p style=\"margin: 0px; padding: 0px; font-size: 13px;\">\n        Sehr geehrte Damen und Herren,\n        <br><br>\n        anbei erhalten Sie unseren Leistungsnachweis <span style=\"font-weight:bold;\" t-out=\"object.name or ''\">SOS/2027/00001</span><t t-if=\"object.invoice_date\"> vom <t t-out=\"format_date(object.invoice_date)\">01/02/2027</t></t>.\n        Dieser Leistungsnachweis ist keine Rechnung; die Abrechnung erfolgt mit Ihrer Gutschrift.\n        <t t-if=\"not is_html_empty(object.invoice_user_id.signature)\">\n            <br><br>\n            <div data-o-mail-quote=\"1\">--<br data-o-mail-quote=\"1\"><t t-out=\"object.invoice_user_id.signature or ''\">Mitchell Admin</t></div>\n        </t>\n    </p>\n</div>\n            "
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,help:account_customer_self_billing.field_account_bank_statement_line__self_billing_pending
+#: model:ir.model.fields,help:account_customer_self_billing.field_account_move__self_billing_pending
+msgid ""
+"A posted statement of services for which the customer's self-billing number "
+"has not been entered."
+msgstr "Ein gebuchter Leistungsnachweis, zu dem die Gutschriftsnummer des Kunden noch nicht eingetragen ist."
+
+#. module: account_customer_self_billing
+#: model:ir.model,name:account_customer_self_billing.model_res_partner
+msgid "Contact"
+msgstr "Kontakt"
+
+#. module: account_customer_self_billing
+#. odoo-python
+#: code:addons/account_customer_self_billing/models/account_move.py:0
+msgid "Correction to Statement of Services"
+msgstr "Korrektur zum Leistungsnachweis"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_bank_statement_line__self_billing_date
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move__self_billing_date
+msgid "Customer's Self-Billing Date"
+msgstr "Datum der Gutschrift des Kunden"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_bank_statement_line__self_billing_ref
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move__self_billing_ref
+msgid "Customer's Self-Billing Number"
+msgstr "Gutschrift-Nr. des Kunden"
+
+#. module: account_customer_self_billing
+#: model:ir.module.module,shortdesc:base.module_account_customer_self_billing
+msgid "Customers Who Settle by Self-Billing"
+msgstr "Kunden im Gutschriftsverfahren"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_edi_xml_ubl_despatch_advice__display_name
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_journal__display_name
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move__display_name
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move_send__display_name
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_res_partner__display_name
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_sale_order__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: account_customer_self_billing
+#. odoo-python
+#: code:addons/account_customer_self_billing/models/account_move.py:0
+msgid "Draft Statement of Services"
+msgstr "Leistungsnachweis (Entwurf)"
+
+#. module: account_customer_self_billing
+#: model:ir.module.module,summary:base.module_account_customer_self_billing
+msgid ""
+"For customers who issue the invoice themselves (Gutschriftsverfahren): a "
+"statement of services without VAT instead of an invoice, with the customer's"
+" self-billing number recorded on it"
+msgstr "Für Kunden, die selbst abrechnen (Gutschriftsverfahren): ein Leistungsnachweis ohne Umsatzsteuer statt einer Rechnung, auf dem die Gutschriftsnummer des Kunden festgehalten wird"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_edi_xml_ubl_despatch_advice__id
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_journal__id
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move__id
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move_send__id
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_res_partner__id
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_sale_order__id
+msgid "ID"
+msgstr "ID"
+
+#. module: account_customer_self_billing
+#: model:ir.model,name:account_customer_self_billing.model_account_journal
+msgid "Journal"
+msgstr "Journal"
+
+#. module: account_customer_self_billing
+#: model:ir.model,name:account_customer_self_billing.model_account_move
+msgid "Journal Entry"
+msgstr "Journalbuchung"
+
+#. module: account_customer_self_billing
+#: model_terms:ir.actions.act_window,help:account_customer_self_billing.action_statements
+msgid "No statement of services is waiting for a self-billing document"
+msgstr "Kein Leistungsnachweis wartet auf eine Gutschrift"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,help:account_customer_self_billing.field_account_bank_statement_line__self_billing_ref
+#: model:ir.model.fields,help:account_customer_self_billing.field_account_move__self_billing_ref
+msgid ""
+"Number of the self-billing invoice the customer issued for this statement."
+msgstr "Nummer der Gutschrift, die der Kunde zu diesem Leistungsnachweis ausgestellt hat."
+
+#. module: account_customer_self_billing
+#. odoo-python
+#: code:addons/account_customer_self_billing/models/account_journal.py:0
+msgid "Only a sales journal can hold statements for self-billing customers."
+msgstr "Leistungsnachweise für Kunden im Gutschriftsverfahren können nur in einem Verkaufsjournal geführt werden."
+
+#. module: account_customer_self_billing
+#: model:ir.model,name:account_customer_self_billing.model_account_edi_xml_ubl_despatch_advice
+msgid "Peppol BIS Despatch Advice 3 of a Statement of Services"
+msgstr "Peppol BIS Despatch Advice 3 eines Leistungsnachweises"
+
+#. module: account_customer_self_billing
+#: model:ir.model,name:account_customer_self_billing.model_ir_actions_report
+msgid "Report Action"
+msgstr "Berichtsaktion"
+
+#. module: account_customer_self_billing
+#: model:ir.model,name:account_customer_self_billing.model_sale_order
+msgid "Sales Order"
+msgstr "Verkaufsauftrag"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_bank_statement_line__self_billing_pending
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move__self_billing_pending
+#: model_terms:ir.ui.view,arch_db:account_customer_self_billing.view_account_invoice_filter_self_billing
+msgid "Self-Billing Document Missing"
+msgstr "Gutschrift fehlt"
+
+#. module: account_customer_self_billing
+#: model:mail.template,description:account_customer_self_billing.email_template_statement
+msgid ""
+"Sent to customers who settle by self-billing, with the statement of services"
+" in attachment"
+msgstr "Wird an Kunden im Gutschriftsverfahren gesendet, mit dem Leistungsnachweis im Anhang"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_res_partner__customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_res_users__customer_self_billing
+msgid "Settles by Self-Billing"
+msgstr "Rechnet im Gutschriftsverfahren ab"
+
+#. module: account_customer_self_billing
+#: model:ir.model,name:account_customer_self_billing.model_account_move_send
+msgid "Shared Send Invoice Wizard Functions"
+msgstr ""
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_bank_statement_line__customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_move__customer_self_billing
+msgid "Statement for a Self-Billing Customer"
+msgstr "Leistungsnachweis im Gutschriftsverfahren"
+
+#. module: account_customer_self_billing
+#. odoo-python
+#: code:addons/account_customer_self_billing/models/account_move.py:0
+msgid "Statement of Services"
+msgstr "Leistungsnachweis"
+
+#. module: account_customer_self_billing
+#: model:mail.template,name:account_customer_self_billing.email_template_statement
+msgid "Statement of Services: Sending"
+msgstr "Leistungsnachweis: Versand"
+
+#. module: account_customer_self_billing
+#: model_terms:ir.actions.act_window,help:account_customer_self_billing.action_statements
+msgid ""
+"Statements are created from the orders of customers that are marked as "
+"settling by self-billing."
+msgstr "Leistungsnachweise entstehen aus den Aufträgen von Kunden, die als Abrechner im Gutschriftsverfahren gekennzeichnet sind."
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,field_description:account_customer_self_billing.field_account_journal__customer_self_billing
+msgid "Statements for Self-Billing Customers"
+msgstr "Leistungsnachweise für Kunden im Gutschriftsverfahren"
+
+#. module: account_customer_self_billing
+#. odoo-python
+#: code:addons/account_customer_self_billing/models/account_journal.py:0
+#: model:ir.actions.act_window,name:account_customer_self_billing.action_statements
+#: model:ir.ui.menu,name:account_customer_self_billing.menu_statements
+#: model_terms:ir.ui.view,arch_db:account_customer_self_billing.view_account_invoice_filter_self_billing
+msgid "Statements of Services"
+msgstr "Leistungsnachweise"
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,help:account_customer_self_billing.field_account_bank_statement_line__customer_self_billing
+#: model:ir.model.fields,help:account_customer_self_billing.field_account_journal__customer_self_billing
+#: model:ir.model.fields,help:account_customer_self_billing.field_account_move__customer_self_billing
+msgid ""
+"The documents of this journal are statements of services for customers who "
+"issue the invoice themselves. They print without VAT, carry no e-invoice "
+"data and have their own number range."
+msgstr "Die Belege dieses Journals sind Leistungsnachweise für Kunden, die die Rechnung selbst ausstellen. Sie werden ohne Umsatzsteuer gedruckt, enthalten keine E-Rechnungsdaten und haben einen eigenen Nummernkreis."
+
+#. module: account_customer_self_billing
+#: model:ir.model.fields,help:account_customer_self_billing.field_res_partner__customer_self_billing
+#: model:ir.model.fields,help:account_customer_self_billing.field_res_users__customer_self_billing
+msgid ""
+"This customer issues the invoice for what it buys itself (self-billing, in "
+"Germany 'Gutschriftsverfahren'). It gets a statement of services without VAT"
+" instead of an invoice."
+msgstr "Dieser Kunde stellt die Rechnung über seine Bestellungen selbst aus (Gutschriftsverfahren). Er erhält einen Leistungsnachweis ohne Umsatzsteuer statt einer Rechnung."
+
+#. module: account_customer_self_billing
+#: model:mail.template,subject:account_customer_self_billing.email_template_statement
+msgid ""
+"{{ object.company_id.name }}: Statement of Services {{ object.name or '' }}"
+msgstr "{{ object.company_id.name }}: Leistungsnachweis {{ object.name or '' }}"
